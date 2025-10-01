@@ -1,0 +1,13 @@
+nelmio_cors:
+    defaults:
+        allow_origin: ['http://localhost:5100'] # Origine autorisée (remplacez par l'URL de votre frontend)
+        allow_methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+        allow_headers: ['Content-Type', 'Authorization']
+        expose_headers: ['Content-Type', 'Authorization']
+        max_age: 3600
+    paths:
+        '^/api/': # Applique les règles aux routes qui commencent par /api/
+            allow_origin: ['http://localhost:5100']
+            allow_methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+            allow_headers: ['Content-Type', 'Authorization']
+            max_age: 3600
